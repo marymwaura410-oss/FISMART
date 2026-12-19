@@ -1,0 +1,388 @@
+<!DOCTYPE html> <!--declares a HTML element as html5-->
+<html lang="en"> <!--starts the HTML document and sets the language as english-->
+<head><!--contains page information-->
+    
+    <link rel="stylesheet" href="style.css"><!-- links the external CSS file -->
+    <meta charset="UTF-8"><!-- ALLOWS THE BROWSER TO DISPALY THE CHARACTERS CORRECTLY, meta provide extra information about the website, charset mmeans character set that is the way text characters are encoded, UTF-8 is a character encoding that supports many languages and symbols.-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><!--makes the website fit different screens, name="viewpoint" tells the browser we are setting the visible screen area, width=device-width makes the webpage width match the device screen width,initial-scale=1.0 sets the initial zoom level to 100%-->
+    <title>FISMART Limited</title> <!-- sets the title displayed on the browser tab -->
+
+</head>
+    
+        <body> <!--contains visible webpages content-->
+            <!-- semantic elements helps organize the website-->
+             <header><!--<header> is a semantic element that contains the introductory  content of the page eg comapn logo, name, nav menu-->
+           <!--top contact bar-->
+           <div class="top-bar">
+            <div class="top-phone">
+                <span> Phone: +254 725 631 548  /  +254 719 458 070  /  +254 711 208 006 </span>
+
+            </div>
+            <div class="top-email">
+                <span>Email: fismartltd@gmail.com</span>
+            </div>
+           </div>
+                <!--main header container-->
+            <div class="main-header">
+<!--logo and company information-->
+<div class="header-container">                         
+                <!--company logo-->
+<img src="images/logo.png" alt="Fismart logo" width="70"><!-- <img> tells the browser to dispaly an image, src specifies the location of the image, alt   provides alternative text describing the image-->
+            <!--companys information-->
+            <div class="company-info">
+                <h1 id="main-heading">
+                Fismart Limited</h1><!-- main heading-->
+            <p>Climate smart Aquaculture & Agriculture solutions</p>
+            </div>
+            </div>
+<!-- navigation menu is a semanntic element-->
+             <nav>
+                <a href="#home" class="active">Home</a> <!-- <a starts the anchor element, href specifis where the link should take the visitor, text is the word visitors clicks,-->
+                <a href="about.html">About us</a><!-- suppose we want visitors to click services and move directly to the service section href="#services" points to an element with the id services and id="services" identifies the destination section-->
+              
+                <a href="services.html">OurServices</a>
+                <a href="products.html">Our Products</a>
+                                <a href="experience.html"> Our Achievements</a>
+
+                                    <a href="photogallary.html"> Gallery</a>
+
+                <a href="#contact">Contact Us</a>
+            
+                
+             </nav>
+            </div>
+             </header>
+             <main><!--is a semantic element that contain the main content of the page-->
+                
+            
+               
+                    <!--HERO SECTION-->
+                    <section class="hero" id="home"> <!-- class="hero" identify the section for css styling, id="home " gives a section a unique destination id-->
+                       <!-- a class can be used on multiple elements while an id should uniquely identify an element on the page-->
+                        <!--hero content container-->
+                        <div class="hero-slideshow"> <!-- div groups related elements together, background slideshow container-->
+                            <div class="hero-slide slide1"></div>
+                            <div class="hero-slide slide2"></div>
+                            <div class="hero-slide slide3"></div>
+                            <div class="hero-slide slide4"></div>
+                            </div>
+                            <div class="hero-content">
+                            <!--main hero heading-->
+                            <h1> Transforming Aquaculture and Agriculture through Innovation</h1>
+                            <!--supporting description-->
+                            <p> Delivering sustainable, innovative and climate-smart
+            solutions for modern aquaculture and agriculture.</p>
+            </div>
+            <!--hero action buttons-->
+            <div class="hero-buttons">
+                <!--link to services section-->
+                <a href="services.html" class="btn-primary">
+                    explore our services
+                </a>
+                <!--link to contant section-->
+                <a href="#contact" class="btn-secondary">
+                    contact us
+                </a>
+            </div>
+                    </section>
+                    <!--end of hero section-->
+                    <!--About us section-->
+
+                     <section id="about" class="about-section">
+                        <!--about section heading-->
+                        <div class="about-heading">
+<span class="section-label">ABOUT FISMART</span><!--groups a small piece of text-->
+ <h2>Climate Smart Aquaculture & Agriculture Solutions</h2>
+
+        <p>
+            FISMART Limited is focuses in  providing
+            practical , professional and sustainable 
+        aquaculture solution to a wide range of clientele.
+            
+
+        </p>
+                        </div>
+                        <!--miSSION, vision and core values-->
+                        <div class="about-cards">
+                            <div class="about-card">
+                                <h3>Our Mission</h3>
+                                 <p>
+              To meet clients' needs through reliable quality aquaculture technical expertise and services solutions that support productive and sustainable fish farming.
+                            </div>
+                      <div class="about-card">
+                         <h3>Our Vision</h3>
+
+            <p>
+                To be one of Kenya's leading providers of climate smart high-quality, competitive aquaculture and dam fisheries solutions.
+            </p>
+                      </div>      
+                      <div class="about-card">
+            <h3>Our Core Values</h3>
+
+            <p>
+                Professionalism, Quality, Client Focus,
+                Sustainability and Continuous improvement to our clients
+                and communities.
+            </p>
+        </div>
+                        </div>
+                        <div class="about-more">
+                            <!--class="about-btn"> allows us to style the link like a button-->
+                            <a href="about.html" class="about-btn"> 
+                                Read More About Us
+                            </a>
+                        </div>
+                    </section>
+
+            <section id="services" class="services-section">
+                <div class="service-heading">
+                    <span class="section-label"> WHAT WE DO</span>
+<h2>Our Services</h2>
+ <p>
+            Our expertise is focused on helping farmers, inistitutions, investors and aquaculture enterprises establish and manage productive fish farming systems.
+        </p>
+                </div>
+            
+            <!-- grid container-->
+             <div class="service-grid">
+                <!--first servvice card-->
+                <div class="service-card">
+                    <h3> General Aquaculture Consultancy  </h3>
+               
+
+                </div>
+                <div class="service-card">
+                    <h3>
+                        Fish Hatchery Establishment
+                    </h3>
+
+                </div>
+                <div class="service-card">
+                    <h3> Fish Breeding And Propagation </h3>
+                 
+                </div>
+                <div class="service-card">
+                    <h3> Supply of Fish Farming Inputs and Equipments</h3>
+                
+                </div>
+                <div class="service-card">
+                    <h3> Fish Value Addition and Marketing </h3>
+                </div>
+                <div class="service-card">
+                    <h3> Aquariums, Ornamental Fish And Water Fountains</h3>
+             </div>
+             <div class="services-more">
+                            <!--class="about-btn"> allows us to style the link like a button-->
+                            <a href="services.html" class="services-btn"> 
+                                Read More on Our Services 
+                            </a>
+                        </div>
+             </div>
+            <!-- <ul> <ul> creates an unordered list, <ol> creates a ordered list
+                <li>Pond Construction and Renovation</li> <!--creates a list item
+                <li> Hatchery Systems Installations</li>
+                <li> Fish Farming Consultancy</li>
+                <li> Cover net Installations</li>
+                <li>Catfish value addition services</li>
+            </ul>
+            <h3> Our Service Categories</h3>
+            <table border="1"> <table> creates a table, border="1" adds a border around the table 
+                <tr> <tr> creates a table row in the table 
+                    <th>Service</th><th> creates a table header cell 
+                    <th>Category</th>
+                </tr>
+                <tr>
+                    <td>Pond construction</td><!-- <td> creates a table data cell 
+                    <td>Aquaculture</td>
+                </tr>
+                <tr>
+                    <td>Hatchery Installations</td>
+                    <td>Aquaculture</td>
+                </tr>
+                <tr>
+                    <td>Farm Consultancy</td>
+                    <td>Technical Services</td>
+                </tr>
+            </table> -->
+            
+            </section>
+
+            <section id="contact" class="contact-section">
+               
+            
+<!-- CONTACT US SECTION -->
+<section id="contact" class="contact-section">
+
+    <!-- Main contact container -->
+    <div class="contact-container">
+
+        <!-- Left contact information -->
+        <div class="contact-info">
+
+            <span class="section-label">CONTACT US</span>
+
+            <h2>Get in Touch With Us</h2>
+
+            <p>
+                Have a question or need professional aquaculture
+                and agriculture solutions? Get in touch with
+                our team. We are ready to assist you.
+            </p>
+
+            <div class="contact-details">
+
+                <p><strong>Phone:</strong> +254 725 631 548 / +254 719 458 070 / +254 711 208 006</p>
+
+                <p><strong>Email:</strong> fismartltd@gmail.com</p>
+
+                <p><strong>Location:</strong> Kenya</p>
+
+            </div>
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.2813068346977!2d37.1228797758643!3d-0.9400664353476319!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1828b3c128baac89%3A0x7e44d98788f39048!2sFismart%20Limited!5e0!3m2!1sen!2ske!4v1796808654421!5m2!1sen!2ske" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+
+        <!-- Right contact form -->
+        <div class="contact-form">
+
+            
+<form action="send-message.php" method="POST" class="contact-form"> <!--action="send-message.php" tells the form which php file will process the message,method="post" sends the information to php without putting it in the page url-->
+
+    <!-- Visitor's full name -->
+    <div class="form-group">
+        <label for="name">Full Name</label>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your full name"
+            required
+        >
+    </div>
+
+    <!-- Visitor's email address -->
+    <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email address"
+            required
+        >
+    </div>
+
+    <!-- Visitor's phone number -->
+    <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="Enter your phone number"
+        >
+    </div>
+
+    <!-- Message subject -->
+    <div class="form-group">
+        <label for="subject">Subject</label>
+        <input
+            type="text"
+            id="subject"
+            name="subject"
+            placeholder="What is your enquiry about?"
+            required
+        >
+    </div>
+
+    <!-- Visitor's message -->
+    <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea
+            id="message"
+            name="message"
+            rows="6"
+            placeholder="Write your message here..."
+            required
+        ></textarea>
+    </div>
+
+    <!-- Submit button -->
+    <button type="submit" class="contact-submit">
+        Send Message
+    </button>
+
+</form>
+
+        </div>
+
+  
+<!-- SOCIAL MEDIA LINKS -->
+<div class="social-links">
+    <h3>Follow Us</h3>
+
+    <p>Stay connected with FISMART Limited on social media.</p>
+
+    <a href="https://www.tiktok.com/" target="_blank">TikTok</a>  
+    <a 
+    <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+    <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+    <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
+</div>
+  </div>
+</section>
+
+</main>
+<!-- WEBSITE FOOTER -->
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- COMPANY INFORMATION -->
+        <div class="footer-column">
+            <h3>FISMART LIMITED</h3>
+
+            <p>
+                Climate-smart aquaculture and agriculture
+                solutions.
+            </p>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Our Services</a>
+                        <a href="products.html">Our Products</a>
+
+                            <a href="experience.html"> Our Achievements</a>
+            <a href="photogallery.html">Gallery</a>
+
+            <a href="index.html#contact">Contact Us</a>
+        </div>
+
+        
+
+        <!-- CONTACT INFORMATION -->
+        <div class="footer-column">
+            <h3>Contact Us</h3>
+
+            <p>Phone: +254 725 631 548 / +254 719 458 070 / +254 711 208 006</p>
+            <p>Email: fismartltd@gmail.com</p>
+            <p>Location: Kenya</p>
+        </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="footer-bottom">
+        <p>
+            &copy; 2026 FISMART Limited.
+            All Rights Reserved.Designed by Digihub
+        </p>
+    </div>
+
+</footer>
+            </body>
+</html> <!-- ends the html doc -->

@@ -1,0 +1,4369 @@
+
+ /*box sizing includes padding and boarders in elements direction the * target every element*/
+    *{
+        box-sizing: border-box;
+
+    }
+/*General website styling*/
+body{
+    font-family: Arial, san-serif; /* sets the font style for the entire webpage */
+    /*background-image: url("images/logo.png");  /*sets the background image for the entire webpage */
+    /*background-size: cover; /*ensures the background image covers the entire webpage */
+    /*background-position: center; /*centers the background image on the webpage */
+    /*background-repeat: no-repeat; /*prevents the background image from repeating on the webpage */
+    background-color: #f4f7f9;
+    color:#333333;
+    margin: 0;
+    padding: 0;
+}
+ /*responsive images*/
+    img{
+        /*image cannot exceed its container*/
+        max-width: 100%;
+        /*maintains original image propotions*/
+        height: auto;
+        /*removes unwanted inline image spacing*/
+        display: block;
+    }
+/*main heading*/
+h1{
+    color: #073875;
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+} 
+/*paragraphs*/
+p{
+    color: #444444;
+    font-size: 15px;
+    line-height: 1.6;
+}
+/*section headings*/
+h2{
+    color: #073875;
+    font-size: 28px;
+    font-weight: bold;
+    border-bottom: 2px solid green;
+    padding-bottom: 10px;
+}
+/*website navigation*/
+nav{
+    display:flex;
+    flex-direction: row;
+    justify-content:center;/*position links horizontally*/
+    align-items:center;/*align links vertically*/
+    color: #251a8b;
+    gap: 50px; /*creates space btwn links*/
+    text-decoration: none;
+    background-color: none;
+    padding: 8px;
+    margin: 15px;
+    font-weight: bold;
+    text-align: center;
+    /*allows link to move onto another line responsive navigation*/
+    flex-wrap: wrap;
+    
+}
+
+
+
+nav a{
+    color: #073875;
+    text-decoration: none;
+    margin: 0px;
+    font-size: 20px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+    position:relative /* allow positioning of the underline*/
+
+}
+/*create the underline*/
+/*::after is called pseudo-elements*/
+nav a::after{
+    /*create an empty decolarative element*/
+    content:"";
+    /*position underline below the link allows presice positioning*/
+    position: absolute;
+    bottom:-8px; /* places the line below the text*/
+    left:0;
+    /*initially hide the underline*/
+    width:0;/*hides the line innitially*/
+    height:3px;/* sets underline thickness*/
+    background-color: green;
+    /*animate the underline*/
+    transition: width 0.3s ease;/*makes the animation smooth*/
+}
+/*show underline on hover*/
+nav a:hover::after{
+    width:100%;/*expands the line to full link width*/
+}
+/*:hover is called a pseudo-class*/
+nav a:hover{ 
+    color:green;
+
+}
+/*active navigation link
+nav a.active::after{
+    /*keep the underline visible
+    width:100px;
+}
+    */
+
+/*main sections*/
+section {
+    background-color: white;
+    padding: 25px;/*Contros the space inside an element, between its content and border.*/
+    margin: 20px;/*Controls the space outside an element.*/
+    border-radius: 10px;/*rounded corners of the section*/
+    border: 1px solid #DDDDDD;/*boarder around the section*/
+}
+/*website footer*/
+footer{
+    background-color: #073875;
+    color: white;
+    text-align: center;
+    padding: 5px;
+}
+/*css selector tells the browser which element we want to style.*/
+/*element selector targets html elements using their tag names eg h1, p, div */
+/*class selector targets html elemens using their class attribute. Which is defined in the html element using class the class selector it starts with a dot class="intro" assigns a class in html, .intro targets that class in css u can use the same  class on many elements */
+/*ID Selector targets specific html elements using their id attribute. The id selector starts with a hash symbol # eg #main-heading html uses id="main-heading" css uses #main-heading*/
+/*universal selector targets all html elements using the asterisk symbol * eg * {margin: 0; padding: 0;}*/
+#main-heading{
+    color: #073875;
+    text-align: center;
+}
+/*class selector*/
+.intro{
+    color: green;
+    font-size: 20px;
+    font-weight: bold;
+}
+/*group selector allows us to apply the same styling to multiple elements*/
+h2, h3{
+    color: #073875;
+}
+/*main header*/
+.main-header{
+    /*activate flexbox*/
+    display:flex;
+    /*push logo left and nav  right*/
+    justify-content: space-between;
+    /*align both sections vertically*/
+    align-items:center;
+    padding:8px 5%;
+    flex-wrap:wrap;
+
+}
+/* STICKY WEBSITE HEADER */
+header {
+
+    /* Keep the entire header visible */
+    position: sticky;
+
+    /* Stick at the top of the screen */
+    top: 0;
+
+    /* Keep it above other content */
+    z-index: 1000;
+
+    /* Ensure a solid background */
+       background-color: #f4f7f9;
+
+
+}
+/*fismart header*/
+.header-container{
+    /*activate flexbox*/
+    display:flex;
+    /*position logo and company information horizontally*/
+    flex-direction: row;
+    /*align items verticallly*/
+    align-items: center;
+    /*add space btwn logo and comapny information*/
+    gap: 2px;
+    /*add internal spacing*/
+    padding: 2px;
+}
+/*company information*/
+.company-info h1{
+    /*align campany name to the left*/
+    text-align: left;
+    /*remove unnecessary top spacing*/
+    margin: 0;
+    /*control heading size*/
+    font-size: 30px;
+}
+.company-info p{
+    /*remove unnnecary bottom spacing*/
+    margin: 5px 0 0;
+    font-size: 15px;
+
+}
+/*SERVICE SECTION*/
+/*Main service container*/
+.service-section{
+    background-color: #f4f7f9;
+    padding: 70px 8%;
+margin:0;
+border:none;
+border-radius: 0;
+
+}
+.service-heading{
+    text-align: center;
+    max-width: 850px;
+    margin:0 auto 40px;
+}
+.service-heading h2{
+    text-align: center;
+    border-bottom: none;
+    padding-bottom: 0;
+    font-size: 25px;
+    margin-top: 0;
+
+}
+.service-heading p{
+    line-height: 1.8;
+    font-size: 16px;
+    color:#444444;
+
+}
+/*service grid container*/
+.service-grid{ /* desktop layout*/
+    /*activate css grid*/
+    display:grid;
+    /*create 3 equal colounms*/
+    grid-template-columns:repeat(3, 1fr);
+    /*add space btwn cards*/
+    gap: 20px;
+    /*adds space above the grid*/
+    margin-top: 25px;
+}
+/*individual service cards*/
+.service-card{
+    /*white card background*/
+    background-color: white;
+    /*space inside each card*/
+    padding: 25px;
+    /*adds a light boarder*/
+    border: 1px solid #DDDDDD;
+    /*ROUNDS CARD CORNERS*/
+    border-radius: 10px;
+    /*add subtle shadow*/
+    box-shadow:0 4px 12px rgba(0,0,0,0.05); /* box-shadow creates ashadow around a element, making the service cards appear slightly raised*/
+    transition: transform 0.3s ease, box-shadow 0.3s ease;/*transition makes changes such as hover effect happen smoothly*/
+
+}
+.service-card:hover{
+    /*move cards upwards*/
+    transform: translateY(-5px);
+    /*increase shadow**/
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+    /*service title*/
+    .service-card h3{
+        /*fismart blue*/
+        color: #073875;
+        /*controls title size*/
+        font-size: 20px;
+    
+    }
+    /*service description*/
+    .service-card p{
+        /*dark grey text*/
+        color:#444444;
+        /*improves readability*/
+        line-height:1.6;
+
+    }
+    .services-more{
+    text-align:cenetr;
+    margin-top: 35px;
+
+}
+/*button styling*/
+.services-btn{
+/*make the link behave like a button*/
+ display: inline-block;
+ background-color: #073875;
+ color: white;
+ padding: 14px 30px;
+ text-decoration: none;
+ border-radius: 5px;
+ font-weight: bold;
+ transition: background-color 0.3s ease;
+}
+.services-btn:hover{
+    background-color: green;
+
+}
+    /*tablet screen*/
+    /*@media is called a css media query it allows us to apply different css rule depending on the screen size or device.*/
+    @media screen and (max-width: 768px){
+        .service-grid{
+
+            /*display two columns*/
+            grid-template-columns:repeat(2,1fr);
+
+        }
+    }
+    /*mobile screen*/
+    @media screen and (max-width: 480px){
+        .service-grid{
+            /*display one column*/
+            grid-template-columns: 1fr;
+        }
+       .services-section {
+
+        /* Reduce spacing on mobile */
+        padding: 45px 20px;
+
+    }
+
+    .services-heading h2 {
+
+        /* Reduce heading size */
+        font-size: 27px;
+
+    }
+
+        
+    }
+   
+    
+   /*fismart hero section*/
+   /*main hero container*/
+   .hero {
+    /*allow slideshow layers to fill the section*/
+    position:relative;
+    /*hide anything outside the hero*/
+    overflow:hidden;
+    /*keep layers within the hero stacking content*/
+    isolation: isolate;
+    /*hero height*/
+    min-height:85vh;
+    /*center the hero content vertically*/
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    /*internal spacing*/
+    padding:60px 8%;
+    /*remove old section styling*/
+margin:0;
+border:none;
+border-radius:0;
+}
+/*slideshow container*/
+.hero-slideshow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+/* Individual slideshow photographs */
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    /* Cover the entire hero */
+    background-size: cover;
+    /* Centre the photograph */
+    background-position: center ;
+    /* Prevent image repetition */
+    background-repeat: no-repeat;
+    /* Hide photographs initially */
+    opacity: 0;
+    /* Run the slideshow animation */
+    animation: changePhoto 24s infinite;
+}
+/* First photograph */
+.slide1 {
+    background-image: url("images/hero1.png");
+    animation-delay: 0s;
+}
+/* Second photograph */
+.slide2 {
+    background-image: url("images/hero2.jpg");
+    animation-delay: 5s;
+}
+/* Third photograph */
+.slide3 {
+    background-image: url("images/hero3.png");
+    animation-delay: 10s;
+}
+/* fourth slide */
+.slide4{
+    background-image: url("images/hero4.jpg");
+    animation-delay: 15s;
+}
+/* Dark transparent overlay */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 20, 45, 0.60);
+    z-index: 1;
+}
+/* Slideshow animation */
+@keyframes changePhoto {
+    0% {
+        opacity: 0;
+    }
+    5% {
+        opacity: 1;
+    }
+    30% {
+        opacity: 1;
+    }
+    35% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+/* Hero content */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    width:100%;
+    min-width: 0;
+    margin: 0 auto;
+    text-align: center;
+    
+    /*keep text visible*/
+    opacity:1;
+    visibility:visible;
+}
+/* Hero heading */
+.hero h1 {
+    color: white;
+    text-align: center;
+    font-size: 42px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+/* Hero paragraph */
+.hero p {
+    color: white;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    margin: 0 auto 30px;
+}
+@media screen and (max-width: 480px) {
+
+    .hero {
+
+        min-height: 75vh;
+
+        padding: 45px 20px;
+  
+    }
+
+    .hero h1 {
+
+        font-size: 29px;
+
+    }
+
+    .hero p {
+
+        font-size: 16px;
+
+    }
+}
+/* HERO BUTTONS */
+
+.hero .hero-buttons {
+
+    display: flex !important;
+
+    flex-direction: row !important;
+
+    justify-content: center !important;
+
+    align-items: center !important;
+
+    gap: 20px;
+
+    width: 100%;
+
+    position: relative;
+
+    z-index: 10;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+
+}
+
+/* PRIMARY BUTTON */
+
+.hero .hero-buttons .btn-primary {
+
+    display: inline-block !important;
+
+    background-color: #073875 !important;
+
+    color: #ffffff !important;
+
+    padding: 14px 28px;
+
+    text-decoration: none;
+
+    border-radius: 5px;
+
+    font-weight: bold;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+
+}
+
+/* SECONDARY BUTTON */
+
+.hero .hero-buttons .btn-secondary {
+
+    display: inline-block !important;
+
+    background-color: transparent !important;
+
+    color: #ffffff !important;
+
+    border: 2px solid #ffffff;
+
+    padding: 12px 26px;
+
+    text-decoration: none;
+
+    border-radius: 5px;
+
+    font-weight: bold;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+
+}
+
+/* MOBILE BUTTONS */
+
+@media screen and (max-width: 480px) {
+
+    .hero .hero-buttons {
+
+        flex-direction: column !important;
+
+    }
+
+}
+
+/* TOP CONTACT BAR */
+.top-bar {
+
+    /* Position phone and email horizontally */
+    display: flex;
+
+    /* Push phone left and email right */
+    justify-content: space-between;
+
+    /* Align text vertically */
+    align-items: center;
+
+    /* Thin bar height */
+    padding: 8px 5%;
+
+    /* FISMART dark blue */
+    background-color: #073875;
+
+    /* White text */
+    color: white;
+
+    /* Small text */
+    font-size: 13px;
+
+}
+
+/* PHONE AND EMAIL */
+.top-bar span {
+
+    color: white;
+
+    font-size: 13px;
+
+}
+/* MOBILE CONTACT BAR */
+@media screen and (max-width: 480px) {
+
+    .top-bar {
+
+        /* Reduce spacing */
+        padding: 8px 10px;
+
+        /* Reduce text size */
+        font-size: 10px;
+
+        /* Allow content to wrap */
+        flex-wrap: wrap;
+
+        /* Reduce space between items */
+        gap: 5px;
+
+    }
+
+    .top-bar span {
+
+        font-size: 10px;
+
+    }
+
+}
+
+/*ABOUT US SECTION*/
+/*Main about us container*/
+.about-section{
+    background-color: white;
+    padding:70px 8%;
+    margin:0;
+    border:none;
+    boarder-radius: 0
+
+}
+/*about us heading container*/
+.about-heading{
+    text-align:center;
+    max-width: 850px;
+    margin: 0 auto 40px;/* center the container*/
+
+}
+/*small about fismart label*/
+.section-label{
+    /*allow padding around the label*/
+    display:inline-block;
+    color:green;
+    font-weight: bold;
+    font-size: 35px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+
+}
+/*Main about us heading*/
+.about-heading h2{
+    color:#073875;
+    font-size: 25px;
+    text-align: center;
+    border-bottom: none;
+    padding-bottom: 0;
+    margin:0 0 20px;
+
+}
+/*about us introduction*/
+.about-heading p {
+    color:#444444;
+    font-size: 16px;
+    line-height: 1.8;
+    margin:0 auto;
+}
+/*mission, vision, core values*/
+/*cards container*/
+.about-cards{
+    /*activate css grid*/
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap:25px;
+    margin: top 40px;
+
+}
+.about-card p {
+    color:#444444;
+    line-height: 1.8;
+    font-size: 15px;
+
+}
+.about-card:hover{
+    /*move card slightly upwards*/
+    transform: translateY(-5px);
+}
+
+/* Green accent at the top of each card */
+.about-card {
+    border-top: 4px solid green;
+}
+
+/* TABLET RESPONSIVENESS */
+@media screen and (max-width: 768px) {
+
+    .about-cards {
+
+        /* Display two columns */
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+/* MOBILE RESPONSIVENESS */
+@media screen and (max-width: 480px) {
+
+    .about-cards {
+
+        /* Display one column */
+        grid-template-columns: 1fr;
+
+    }
+
+    .about-heading h2 {
+
+        /* Reduce heading size */
+        font-size: 26px;
+
+    }
+
+    .about-section {
+
+        /* Reduce spacing on mobile */
+        padding: 45px 20px;
+
+    }
+
+}
+.about-more{
+    text-align:cenetr;
+    margin-top: 35px;
+
+}
+/*button styling*/
+.about-btn{
+/*make the link behave like a button*/
+ display: inline-block;
+ background-color: #073875;
+ color: white;
+ padding: 14px 30px;
+ text-decoration: none;
+ border-radius: 5px;
+ font-weight: bold;
+ transition: background-color 0.3s ease;
+}
+.about-btn:hover{
+    background-color: green;
+
+}
+
+/* CONTACT US SECTION */
+
+/* Main contact section */
+.contact-section {
+    background-color: #f4f7f9;
+    padding: 
+    10px 8%;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* Main container */
+.contact-container {
+    display: grid;
+
+    /* Create two columns */
+    grid-template-columns: 1fr 1fr;
+
+    /* Space between the two columns */
+    gap: 35px;
+
+    /* Align content vertically */
+    align-items: center;
+
+    /* Limit the maximum width */
+    max-width: 1200px;
+
+    /* Centre the container */
+    margin: 0 auto;
+    padding: 2;
+}
+
+/* LEFT CONTACT INFORMATION */
+
+.contact-info {
+    padding: 20px;
+}
+
+/* Contact heading */
+.contact-info h2 {
+    color: #073875;
+    font-size: 32px;
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 20px;
+}
+
+/* Contact introduction */
+.contact-info p {
+    color: #444444;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Contact details */
+.contact-details {
+    margin-top: 30px;
+}
+
+/* Individual contact details */
+.contact-details p {
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+/* Contact detail labels */
+.contact-details strong {
+    color: #073875;
+}
+
+/* Contact section small label */
+.contact-info .section-label {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* RIGHT CONTACT FORM */
+
+/* Main form container */
+.contact-form {
+    background-color: white;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Form heading */
+.contact-form h2 {
+    color: #073875;
+    font-size: 25px;
+    margin-top: 0;
+    margin-bottom: 25px;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* Form labels */
+.contact-form label {
+    display: block;
+    color: #073875;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* Input fields, dropdown and message box */
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+
+    /* Make fields occupy full width */
+    width: 100%;
+
+    /* Space inside the fields */
+    padding: 13px;
+
+    /* Add light border */
+    border: 1px solid #cccccc;
+
+    /* Round the corners */
+    border-radius: 5px;
+
+    /* Control text size */
+    font-size: 15px;
+
+    /* Space below each field */
+    margin-bottom: 20px;
+
+    /* Use the website font */
+    font-family: Arial, sans-serif;
+}
+
+/* Message box */
+.contact-form textarea {
+    resize: vertical;
+}
+
+/* Highlight fields when clicked */
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #073875;
+}
+
+/* Send message button */
+.contact-form button {
+    background-color: #073875;
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Button hover effect */
+.contact-form button:hover {
+    background-color: green;
+}
+/* Contact form hover effect */
+.contact-form {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.contact-form:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+/* TABLET AND MOBILE RESPONSIVENESS */
+
+@media screen and (max-width: 768px) {
+
+    .contact-container {
+
+        /* Change from two columns to one */
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+    }
+
+    .contact-info h2 {
+        font-size: 27px;
+    }
+
+    .contact-form {
+        padding: 25px;
+    }
+}
+
+/* SMALL MOBILE SCREENS */
+@media screen and (max-width: 480px) {
+
+    .contact-section {
+        padding: 45px 20px;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+
+    .contact-info {
+        padding: 10px;
+    }
+}
+/* SOCIAL MEDIA LINKS */
+.social-links {
+    margin-top: 30px;
+}
+
+.social-links h3 {
+    color: #073875;
+    font-size: 20px;
+}
+
+.social-links a {
+    display: inline-block;
+    color: #073875;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 15px;
+    margin-top: 10px;
+}
+
+.social-links a:hover {
+    color: green;
+}
+/* WEBSITE FOOTER */
+.main-footer {
+    background-color: #073875;
+    color: white;
+    padding: 5px 8% 0;
+}
+
+/* Footer columns layout */
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Individual footer columns */
+.footer-column h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.footer-column p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #dce5f0;
+}
+
+.footer-column a {
+    display: block;
+    color: #dce5f0;
+    text-decoration: none;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.footer-column a:hover {
+    color: #65c878;
+}
+
+/* Copyright area */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px 0;
+}
+
+.footer-bottom p {
+    font-size: 14px;
+    color: #dce5f0;
+}
+
+/* TABLET AND MOBILE RESPONSIVENESS */
+@media screen and (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+}
+/*responsive web design is the process of creating websites that automatically adjusts their layout to different screen sizes and devices*/
+/*view point is thw visible area of a webpage inside the browsers window, we use a special html meta tag to control how the webpage is diplayed on mobile devices*/
+/*javascript is  a programming language used to make websites interative*/
+
+/* =========================================
+   FISMART ABOUT PAGE STYLING
+========================================= */
+
+/* Main About page container */
+.about-page {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Remove general section styling */
+.about-page section {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+}
+
+
+/* =========================================
+   1. ABOUT PAGE HERO BANNER
+========================================= */
+
+.about-page-hero {
+    min-height: 350px;
+
+    background: linear-gradient(
+        rgba(0, 30, 65, 0.85),
+        rgba(0, 30, 65, 0.85)
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 60px 8%;
+}
+
+.about-page-hero-content {
+    max-width: 850px;
+}
+
+.about-small-title {
+    color: #65c878;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.about-page-hero h1 {
+    color: white;
+    font-size: 45px;
+    margin: 15px 0;
+}
+
+.about-page-hero-content > p:not(.about-small-title) {
+    color: white;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.about-breadcrumb {
+    margin-top: 25px;
+    color: white;
+    font-size: 14px;
+}
+
+.about-breadcrumb a {
+    color: #65c878;
+    text-decoration: none;
+}
+
+.about-breadcrumb span {
+    margin: 0 8px;
+}
+
+
+/* =========================================
+   2. COMPANY OVERVIEW
+========================================= */
+
+.company-overview {
+    display: grid;
+
+    /* Two columns: image and text */
+    grid-template-columns: 1fr 1.2fr;
+
+    gap: 50px;
+    align-items: center;
+
+    padding: 80px 8%;
+    background-color: white;
+}
+
+/* Company image */
+.overview-image img {
+    
+    width: 100%;
+    height: 430px;
+
+    /* Crop image neatly inside its container */
+    object-fit: contain;
+
+    border-radius: 8px;
+}
+
+/* Company overview heading */
+.overview-content .section-label {
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.overview-content h2 {
+    font-size: 30px;
+    color: #073875;
+
+    border-bottom: none;
+    padding-bottom: 0;
+
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.overview-content p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #444444;
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   3. SECTION HEADINGS
+========================================= */
+
+.about-section-heading {
+    text-align: center;
+    max-width: 800px;
+
+    margin: 0 auto 40px;
+}
+
+.about-section-heading .section-label {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.about-section-heading h2 {
+    color: #073875;
+    font-size: 30px;
+
+    border-bottom: none;
+    padding-bottom: 0;
+
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.about-section-heading p {
+    color: #555555;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   4. VISION AND MISSION
+========================================= */
+
+.about-purpose {
+    background-color: #f4f7f9;
+    padding: 75px 8%;
+}
+
+.purpose-cards {
+    display: grid;
+
+    /* Two equal columns */
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+/* Individual vision and mission cards */
+.purpose-card {
+    background-color: white;
+    padding: 35px;
+
+    border-left: 5px solid #4b9b45;
+    border-radius: 7px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Card hover effect */
+.purpose-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+}
+
+.purpose-card h3 {
+    color: #073875;
+    font-size: 23px;
+
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.purpose-card p {
+    color: #555555;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   5. CORE VALUES
+========================================= */
+
+.core-values {
+    margin-top: 20px;
+}
+
+.values-grid {
+    display: grid;
+
+    /* Three columns on desktop */
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+/* Individual value cards */
+.value-item {
+    background-color: white;
+
+    padding: 28px 22px;
+    text-align: center;
+
+    border-radius: 7px;
+    border-bottom: 4px solid #4b9b45;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+
+    transition: transform 0.3s ease;
+}
+
+.value-item:hover {
+    transform: translateY(-5px);
+}
+
+.value-item h3 {
+    color: #073875;
+    font-size: 18px;
+
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.value-item p {
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   6. PROFESSIONAL TEAM
+========================================= */
+
+.professional-team {
+    background-color: white;
+    padding: 75px 8%;
+}
+
+.team-content {
+    display: grid;
+
+    /* Image and description columns */
+    grid-template-columns: 1fr 1fr;
+
+    gap: 40px;
+    align-items: center;
+}
+
+/* Team photograph */
+.team-image img {
+    width: 100%;
+    height: 380px;
+
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Team description */
+.team-description h3 {
+    color: #073875;
+    font-size: 24px;
+    margin-top: 0;
+}
+
+.team-description p {
+    color: #555555;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   7. STAFF QUALIFICATIONS TABLE
+========================================= */
+
+.staff-qualifications {
+    background-color: #f4f7f9;
+    padding: 75px 8%;
+}
+
+.staff-table-container {
+    max-width: 850px;
+    margin: 0 auto;
+
+    /* Allows horizontal scrolling on small screens */
+    overflow-x: auto;
+
+    background-color: white;
+    border-radius: 8px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.staff-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.staff-table th,
+.staff-table td {
+    padding: 18px 22px;
+    text-align: left;
+
+    border-bottom: 1px solid #dddddd;
+
+    font-size: 15px;
+}
+
+/* Table heading */
+.staff-table thead {
+    background-color: #073875;
+    color: white;
+}
+
+.staff-table thead th {
+    color: white;
+}
+
+/* Alternate row background */
+.staff-table tbody tr:nth-child(even) {
+    background-color: #f4f7f9;
+}
+
+/* Table hover effect */
+.staff-table tbody tr:hover {
+    background-color: #eaf2f8;
+}
+
+/* Total personnel row */
+.staff-table tfoot {
+    background-color: #073875;
+    color: white;
+}
+
+.staff-table tfoot th {
+    color: white;
+    font-size: 16px;
+}
+
+
+/* =========================================
+   8. INDUSTRY EXPERIENCE
+========================================= */
+
+.industry-experience {
+    background-color: white;
+    padding: 75px 8%;
+}
+
+.industry-content {
+    max-width: 950px;
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+.industry-content .section-label {
+    font-size: 14px;
+}
+
+.industry-content h2 {
+    color: #073875;
+    font-size: 30px;
+
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.industry-content p {
+    color: #555555;
+    font-size: 16px;
+    line-height: 1.9;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================
+   9. OUR STRENGTH
+========================================= */
+
+.team-strength {
+    background-color: #f4f7f9;
+    padding: 75px 8%;
+}
+
+.strength-content {
+    max-width: 950px;
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+.strength-content .section-label {
+    font-size: 14px;
+}
+
+.strength-content h2 {
+    color: #073875;
+    font-size: 30px;
+
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.strength-content p {
+    color: #555555;
+    font-size: 16px;
+    line-height: 1.9;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================
+   10. CONTACT CALL TO ACTION
+========================================= */
+
+.about-contact-cta {
+    background-color: #073875;
+
+    text-align: center;
+    padding: 65px 8%;
+}
+
+.about-contact-cta h2 {
+    color: white;
+    font-size: 30px;
+
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.about-contact-cta p {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* Contact button */
+.about-contact-btn {
+    display: inline-block;
+
+    background-color: #4b9b45;
+    color: white;
+
+    padding: 14px 32px;
+
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: background-color 0.3s ease;
+}
+
+.about-contact-btn:hover {
+    background-color: #367c32;
+}
+
+
+/* =========================================
+   11. TABLET RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    /* Company overview becomes one column */
+    .company-overview {
+        grid-template-columns: 1fr;
+
+        padding: 55px 6%;
+        gap: 30px;
+    }
+
+    .overview-image img {
+        height: 350px;
+    }
+
+    /* Vision and mission become one column */
+    .purpose-cards {
+        grid-template-columns: 1fr;
+    }
+
+    /* Core values become two columns */
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Team image and text become one column */
+    .team-content {
+        grid-template-columns: 1fr;
+    }
+
+    .team-image img {
+        height: 350px;
+    }
+
+    .about-page-hero h1 {
+        font-size: 35px;
+    }
+
+}
+
+
+/* =========================================
+   12. MOBILE RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .about-page-hero {
+        min-height: 280px;
+        padding: 45px 20px;
+    }
+
+    .about-page-hero h1 {
+        font-size: 29px;
+    }
+
+    .about-page-hero-content > p:not(.about-small-title) {
+        font-size: 15px;
+    }
+
+    .company-overview {
+        padding: 45px 20px;
+    }
+
+    .overview-image img {
+        height: 260px;
+    }
+
+    .overview-content h2 {
+        font-size: 25px;
+    }
+
+    .about-purpose,
+    .professional-team,
+    .staff-qualifications,
+    .industry-experience,
+    .team-strength {
+        padding: 45px 20px;
+    }
+
+    .about-section-heading h2 {
+        font-size: 25px;
+    }
+
+    /* Core values become one column */
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .purpose-card {
+        padding: 25px;
+    }
+
+    .team-image img {
+        height: 260px;
+    }
+
+    .staff-table th,
+    .staff-table td {
+        padding: 13px 12px;
+        font-size: 13px;
+    }
+
+    .about-contact-cta {
+        padding: 45px 20px;
+    }
+
+    .about-contact-cta h2 {
+        font-size: 25px;
+    }
+
+}
+
+/* =========================================
+   SERVICES PAGE GENERAL STYLING
+========================================= */
+
+/* Controls the overall services page */
+.services-page {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f9;
+}
+
+/* Prevents general section styles from affecting
+   the layout of our services page */
+.services-page section {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+}
+
+
+/* =========================================
+   1. SERVICES HERO SECTION
+========================================= */
+
+/* Large banner at the top of the services page */
+.services-page-hero {
+    min-height: 350px;
+      background: linear-gradient(
+        rgba(0, 30, 65, 0.85),
+        rgba(0, 30, 65, 0.85)
+    );
+    url("images/services-banner.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 60px 20px;
+}
+
+/* Content inside the hero banner */
+.services-hero-content {
+    max-width: 850px;
+    color: white;
+}
+
+/* Small green heading */
+.services-page-hero .section-label {
+    color: #8bc34a;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Main hero heading */
+.services-page-hero h1 {
+    color: white;
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+/* Hero description */
+.services-page-hero p {
+    color: white;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* Breadcrumb links */
+.services-breadcrumb {
+    margin-top: 25px;
+    color: white;
+    font-size: 15px;
+}
+
+.services-breadcrumb a {
+    color: #8bc34a;
+    text-decoration: none;
+}
+
+.services-breadcrumb span {
+    margin: 0 8px;
+}
+
+
+/* =========================================
+   2. SERVICES INTRODUCTION
+========================================= */
+
+.services-introduction {
+    padding: 65px 20px;
+    background-color: white;
+}
+
+/* Controls the width of the introduction */
+.services-intro-content {
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+}
+
+/* Introduction heading */
+.services-intro-content h2 {
+    color: #073875;
+    font-size: 32px;
+    margin: 15px 0 20px;
+}
+
+/* Introduction paragraphs */
+.services-intro-content p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   3. SERVICES SECTION HEADING
+========================================= */
+
+.services-details {
+    padding: 65px 6%;
+    background-color: #f4f7f9;
+}
+
+/* Heading above the service cards */
+.services-section-heading {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 45px;
+}
+
+.services-section-heading h2 {
+    color: #073875;
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.services-section-heading p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   4. INDIVIDUAL SERVICE CARDS
+========================================= */
+
+/* Each service is displayed in a white card */
+.service-detail-card {
+    display: grid;
+
+    /* Two columns: image and text */
+    grid-template-columns: 40% 60%;
+
+    background-color: white;
+    margin: 0 auto 35px;
+    max-width: 1200px;
+
+    border-radius: 10px;
+    overflow: hidden;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+/* Alternates image and text positions
+   on every second service card */
+.service-detail-card:nth-of-type(even) {
+    grid-template-columns: 60% 40%;
+}
+
+/* Moves the image to the right on alternate cards */
+.service-detail-card:nth-of-type(even) .service-detail-image {
+    order: 2;
+}
+
+/* Image container */
+.service-detail-image {
+    min-height: 320px;
+    overflow: hidden;
+}
+
+/* Actual service photograph */
+.service-detail-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+
+    object-fit: contain;
+    display: block;
+
+    transition: transform 0.4s ease;
+}
+
+/* Slight zoom effect when the mouse moves over an image */
+.service-detail-image img:hover {
+    transform: scale(1.05);
+}
+
+/* Text inside each service card */
+.service-detail-content {
+    padding: 35px 40px;
+}
+
+/* Number above the service title */
+.service-number {
+    display: inline-block;
+
+    color: #5b941f;
+    background-color: #edf5e5;
+
+    padding: 7px 13px;
+    border-radius: 5px;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Service title */
+.service-detail-content h3 {
+    color: #073875;
+    font-size: 25px;
+    line-height: 1.4;
+    margin: 15px 0;
+}
+
+/* Service description */
+.service-detail-content p {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* Subheadings inside service cards */
+.service-detail-content h4 {
+    color: #073875;
+    font-size: 16px;
+    margin: 20px 0 10px;
+}
+
+/* Service lists */
+.service-detail-content ul {
+    padding-left: 22px;
+    margin-bottom: 18px;
+}
+
+/* Individual list items */
+.service-detail-content li {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 7px;
+}
+
+/* Highlights bold text inside lists */
+.service-detail-content li strong {
+    color: #073875;
+}
+
+
+/* =========================================
+   5. FINAL CONTACT SECTION
+========================================= */
+
+.services-closing {
+    background-color: #073875;
+    color: white;
+
+    text-align: center;
+    padding: 70px 20px;
+}
+
+/* Small heading */
+.services-closing .section-label {
+    color: #8bc34a;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+/* Main closing heading */
+.services-closing h2 {
+    color: white;
+    font-size: 30px;
+    margin: 18px 0;
+}
+
+/* Closing paragraph */
+.services-closing p {
+    color: #e2eaf3;
+    max-width: 850px;
+    margin: 0 auto 30px;
+
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Contact button */
+.services-contact-btn {
+    display: inline-block;
+
+    background-color: #8bc34a;
+    color: #073875;
+
+    padding: 14px 28px;
+    border-radius: 5px;
+
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+
+    transition: background-color 0.3s ease;
+}
+
+/* Button hover effect */
+.services-contact-btn:hover {
+    background-color: white;
+    color: #073875;
+}
+
+
+/* =========================================
+   6. TABLET RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    /* Reduces spacing around service cards */
+    .services-details {
+        padding: 50px 4%;
+    }
+
+    /* Makes image and text columns more balanced */
+    .service-detail-card,
+    .service-detail-card:nth-of-type(even) {
+        grid-template-columns: 40% 60%;
+    }
+
+    .service-detail-content {
+        padding: 25px;
+    }
+
+    .service-detail-content h3 {
+        font-size: 22px;
+    }
+
+}
+
+
+/* =========================================
+   7. MOBILE RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 650px) {
+
+    /* Reduces hero banner height */
+    .services-page-hero {
+        min-height: 280px;
+        padding: 45px 15px;
+    }
+
+    .services-page-hero h1 {
+        font-size: 30px;
+    }
+
+    .services-page-hero p {
+        font-size: 15px;
+    }
+
+    /* Reduces introduction spacing */
+    .services-introduction {
+        padding: 45px 20px;
+    }
+
+    .services-intro-content h2 {
+        font-size: 25px;
+    }
+
+    /* Reduces services section spacing */
+    .services-details {
+        padding: 45px 15px;
+    }
+
+    .services-section-heading h2 {
+        font-size: 26px;
+    }
+
+    /* Changes each service card into one column */
+    .service-detail-card,
+    .service-detail-card:nth-of-type(even) {
+        grid-template-columns: 1fr;
+        margin-bottom: 25px;
+    }
+
+    /* Returns all images to the top */
+    .service-detail-card:nth-of-type(even) .service-detail-image {
+        order: 0;
+    }
+
+    /* Adjusts image height on phones */
+    .service-detail-image {
+        min-height: 220px;
+    }
+
+    .service-detail-image img {
+        min-height: 220px;
+        height: 220px;
+    }
+
+    /* Reduces text padding */
+    .service-detail-content {
+        padding: 25px 20px;
+    }
+
+    .service-detail-content h3 {
+        font-size: 21px;
+    }
+
+    .service-detail-content p,
+    .service-detail-content li {
+        font-size: 14px;
+    }
+
+    /* Adjusts closing section */
+    .services-closing {
+        padding: 50px 20px;
+    }
+
+    .services-closing h2 {
+        font-size: 25px;
+    }
+
+}
+
+/* =========================================
+   FISMART PRODUCTS PAGE
+   ========================================= */
+
+/* Main products page */
+.products-page {
+    width: 100%;
+    background-color: #f4f7f9;
+}
+
+/* Remove the default styling applied to sections
+   only inside the products page */
+.products-page section {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+}
+
+
+/* =========================================
+   PRODUCTS HERO SECTION
+   ========================================= */
+
+.products-hero {
+    min-height: 350px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 60px 8%;
+
+    text-align: center;
+
+      background: linear-gradient(
+        rgba(0, 30, 65, 0.85),
+        rgba(0, 30, 65, 0.85)
+    );
+       
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.products-hero-content {
+    max-width: 850px;
+    width: 100%;
+}
+
+.products-hero-label {
+    display: inline-block;
+
+    color: #65c878;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+.products-hero h1 {
+    color: white;
+
+    font-size: 45px;
+
+    margin: 0 0 15px;
+
+    text-align: center;
+}
+
+.products-hero p {
+    color: white;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+    margin: 0 auto 20px;
+}
+
+.products-breadcrumb {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: white;
+
+    font-size: 14px;
+}
+
+.products-breadcrumb a {
+    color: #65c878;
+
+    text-decoration: none;
+}
+
+.products-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   PRODUCTS INTRODUCTION
+   ========================================= */
+
+.products-introduction {
+    background-color: white;
+
+    padding: 70px 8%;
+
+    text-align: center;
+}
+
+.products-introduction .section-label {
+    color: green;
+
+    font-size: 14px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.products-introduction h2 {
+    color: #073875;
+
+    font-size: 30px;
+
+    border: none;
+
+    padding: 0;
+
+    margin: 0 0 20px;
+}
+
+.products-introduction p {
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    color: #444444;
+
+    font-size: 16px;
+
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   PRODUCTS CATALOGUE
+   ========================================= */
+
+.products-catalogue {
+    background-color: #f4f7f9;
+
+    padding: 70px 8%;
+}
+
+/* Main catalogue heading */
+.products-heading {
+    text-align: center;
+
+    max-width: 850px;
+
+    margin: 0 auto 50px;
+}
+
+.products-heading .section-label {
+    font-size: 14px;
+
+    letter-spacing: 2px;
+
+    color: green;
+
+    margin-bottom: 15px;
+}
+
+.products-heading h2 {
+    color: #073875;
+
+    font-size: 30px;
+
+    border: none;
+
+    padding: 0;
+
+    margin: 0 0 15px;
+}
+
+.products-heading p {
+    color: #444444;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   INDIVIDUAL PRODUCT CATEGORIES
+   ========================================= */
+
+.product-category {
+    margin-bottom: 60px;
+}
+
+.product-category:last-child {
+    margin-bottom: 0;
+}
+
+/* Category heading */
+.product-category-heading {
+    margin-bottom: 25px;
+
+    border-left: 5px solid green;
+
+    padding-left: 15px;
+}
+
+.product-category-heading h3 {
+    color: #073875;
+
+    font-size: 23px;
+
+    margin: 0 0 8px;
+}
+
+.product-category-heading p {
+    color: #555555;
+
+    font-size: 15px;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   PRODUCT GRID
+   ========================================= */
+
+.product-grid {
+    display: grid;
+
+    /* Display four cards in a row on large screens */
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 25px;
+}
+
+
+/* =========================================
+   INDIVIDUAL PRODUCT CARDS
+   ========================================= */
+
+.product-card {
+    background-color: white;
+
+    border: 1px solid #e1e5e9;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Lift the card slightly when the mouse moves over it */
+.product-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Product photograph */
+/* Product image styling */
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    display: block;
+    padding: 10px;
+    background-color: #fff;
+}
+/* Slightly zoom the photograph on hover */
+.product-card:hover img {
+    transform: scale(1.04);
+}
+
+
+/* Product information */
+.product-card-content {
+    padding: 20px;
+}
+
+.product-card-content h4 {
+    color: #073875;
+
+    font-size: 18px;
+
+    margin: 0 0 12px;
+
+    line-height: 1.4;
+}
+
+.product-card-content p {
+    color: #555555;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   PRODUCTS ENQUIRY SECTION
+   ========================================= */
+
+.products-enquiry {
+    background-color: #073875;
+
+    padding: 70px 8%;
+
+    text-align: center;
+}
+
+.products-enquiry-content {
+    max-width: 850px;
+
+    margin: 0 auto;
+}
+
+.products-enquiry-content span {
+    color: #65c878;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+.products-enquiry h2 {
+    color: white;
+
+    font-size: 30px;
+
+    border: none;
+
+    padding: 0;
+
+    margin: 15px 0;
+}
+
+.products-enquiry p {
+    color: #e1eaf4;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+}
+
+
+/* Enquiry button */
+.products-button {
+    display: inline-block;
+
+    background-color: green;
+
+    color: white;
+
+    padding: 14px 30px;
+
+    border-radius: 5px;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.products-button:hover {
+    background-color: #65c878;
+
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   ACHIEVEMENTS & WORK EXPERIENCE PAGE
+   FISMART LIMITED
+========================================= */
+
+/* GENERAL PAGE STYLING */
+
+.achievements-page {
+    width: 100%;
+    overflow: hidden;
+    background: #f4f7f9;
+    color: #333333;
+}
+
+.achievements-page section {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.achievements-hero {
+    background: linear-gradient(
+        rgba(0, 30, 65, 0.85),
+        rgba(0, 30, 65, 0.85)
+    );
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.achievements-hero-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.achievements-subtitle {
+    color: #a9d69b;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.achievements-hero h1 {
+    color: white;
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.achievements-hero p {
+    color: white;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   COMMON SECTION HEADINGS
+========================================= */
+
+.section-heading {
+    max-width: 850px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.section-heading > span {
+    display: inline-block;
+    color: green;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.section-heading h2 {
+    color: #073875;
+    font-size: 28px;
+    margin: 8px 0 15px;
+}
+
+.section-heading p {
+    color: #555;
+    line-height: 1.8;
+}
+
+/* =========================================
+   SELECTED PROJECTS
+========================================= */
+
+.achievement-section {
+    padding: 70px 7%;
+    background: #f4f7f9;
+}
+
+.project-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.project-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.14);
+}
+
+.project-image {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.06);
+}
+
+.project-details {
+    padding: 23px;
+}
+
+.project-category {
+    display: inline-block;
+    color: #073875;
+    background: #e8f0fa;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 7px 12px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+
+
+.project-details h3,
+.project-card h3 {
+    color: #073875;
+    font-size: 19px;
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.project-details p,
+.project-card p {
+    color: #555;
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* =========================================
+   PROJECT DELIVERY
+========================================= */
+
+.delivery-section {
+    padding: 70px 7%;
+    background: white;
+}
+
+.delivery-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.delivery-card {
+    background: #f4f7f9;
+    padding: 25px;
+    border-radius: 7px;
+    border-left: 4px solid green;
+}
+
+.delivery-number {
+    color: #073875;
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.delivery-card h3 {
+    color: #073875;
+    font-size: 18px;
+    margin: 0 0 12px;
+}
+
+.delivery-card p {
+    color: #444;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* =========================================
+   QUALITY ASSURANCE
+========================================= */
+
+.quality-section {
+    padding: 70px 7%;
+    background: #f4f7f9;
+}
+
+.quality-content {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+.quality-box {
+    background: white;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.quality-box h3 {
+    color: #073875;
+    font-size: 21px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.quality-box p {
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.quality-box ul {
+    padding-left: 22px;
+    margin: 0;
+}
+
+.quality-box li {
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.quality-highlight {
+    background: #f4f7f9;
+    border-left: 4px solid green;
+    padding: 18px;
+    margin-top: 25px;
+}
+
+.quality-highlight h4 {
+    color: #073875;
+    margin: 0 0 10px;
+}
+
+.quality-highlight p {
+    margin: 0;
+}
+
+/* =========================================
+   HEALTH, SAFETY & ENVIRONMENT
+========================================= */
+
+.safety-section {
+    padding: 70px 7%;
+    background: white;
+}
+
+.safety-content {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+.safety-box {
+    background: #f4f7f9;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.safety-box h3 {
+    color: #073875;
+    font-size: 21px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.safety-box p {
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.safety-box ul {
+    padding-left: 22px;
+    margin: 0;
+}
+
+.safety-box li {
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.safety-highlight {
+    background: white;
+    border-left: 4px solid green;
+    padding: 18px;
+    margin-top: 25px;
+}
+
+.safety-highlight h4 {
+    color: #073875;
+    margin: 0 0 10px;
+}
+
+.safety-highlight p {
+    margin: 0;
+}
+
+.shared-responsibility {
+    border-top: 4px solid green;
+}
+
+/* =========================================
+   CONTACT SECTION
+========================================= */
+
+.achievement-contact {
+    background: #073875;
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+    margin: 0;
+    border: none;
+}
+
+.achievement-contact h2 {
+    color: white;
+    font-size: 28px;
+}
+
+.achievement-contact p {
+    color: white;
+    max-width: 750px;
+    margin: 15px auto 25px;
+    line-height: 1.8;
+}
+
+.achievement-contact-btn {
+    display: inline-block;
+    background: green;
+    color: white;
+    padding: 13px 28px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.achievement-contact-btn:hover {
+    background: white;
+    color: #073875;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    .project-grid,
+    .delivery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quality-content,
+    .safety-content {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .achievements-hero {
+        min-height: 280px;
+        padding: 45px 18px;
+    }
+
+    .achievements-hero h1 {
+        font-size: 27px;
+    }
+
+    .achievements-hero p {
+        font-size: 15px;
+    }
+
+    .achievement-section,
+    .delivery-section,
+    .quality-section,
+    .safety-section {
+        padding: 45px 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .project-grid,
+    .delivery-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .project-image {
+        height: 220px;
+    }
+
+    .quality-box,
+    .safety-box {
+        
+        padding: 22px;
+    }
+
+    .achievement-contact {
+        padding: 45px 18px;
+    }
+
+    .achievement-contact h2 {
+        font-size: 24px;
+    }
+
+}
+
+
+
+/* =========================================
+   FISMART GALLERY - WEBSITE COLOUR THEME
+========================================= */
+
+/* GALLERY PAGE */
+
+.gallery-page {
+    background-color: #f4f7f9;
+    color: #333333;
+    width: 100%;
+    overflow: hidden;
+}
+
+
+/* GALLERY HERO */
+
+.gallery-hero {
+    min-height: 350px;
+
+    background:
+        linear-gradient(
+            rgba(0, 20, 45, 0.65),
+            rgba(0, 20, 45, 0.65)
+        ),
+        url("images/gallery/pond1.png");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 50px 20px;
+
+    margin: 0;
+    border: none;
+    border-radius: 0;
+}
+
+.gallery-hero-content {
+    max-width: 850px;
+    color: white;
+}
+
+.gallery-hero h1 {
+    color: white;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.gallery-hero p {
+    color: white;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+
+/* GALLERY INTRODUCTION */
+
+.gallery-intro {
+    background-color: #f4f7f9;
+
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 55px 20px;
+
+    text-align: center;
+
+    border: none;
+    border-radius: 0;
+}
+
+.gallery-intro h2 {
+    color: #073875;
+    font-size: 28px;
+
+    border-bottom: 2px solid green;
+    padding-bottom: 10px;
+
+    display: inline-block;
+}
+
+.gallery-intro p {
+    color: #444444;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* PHOTO GALLERY SECTION */
+
+.photo-gallery {
+    background-color: #f4f7f9;
+
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 30px 20px;
+
+    border: none;
+    border-radius: 0;
+}
+
+.gallery-container {
+    width: 100%;
+}
+
+
+/* HIDE RADIO BUTTONS */
+
+.gallery-container > input[type="radio"] {
+    display: none;
+}
+
+
+/* FILTER BUTTONS */
+
+.gallery-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.gallery-filters label {
+    display: inline-block;
+
+    padding: 11px 20px;
+
+    background-color: white;
+    color: #073875;
+
+    border: 1px solid #073875;
+    border-radius: 5px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+/* FILTER HOVER */
+
+.gallery-filters label:hover {
+    background-color: green;
+    color: white;
+    border-color: green;
+}
+
+
+/* ACTIVE FILTER */
+
+#all:checked ~ .gallery-filters label[for="all"],
+#ponds:checked ~ .gallery-filters label[for="ponds"],
+#hatchery:checked ~ .gallery-filters label[for="hatchery"],
+#fish:checked ~ .gallery-filters label[for="fish"],
+#aquariums:checked ~ .gallery-filters label[for="aquariums"],
+#PondConstruction:checked ~ .gallery-filters label[for="PondConstruction"]
+#Liner:checked ~ .gallery-filters label[for="Liner"]
+#FishValueAddition:checked ~ .gallery-filters label[for="FishValueAddition"]
+#Fencing:checked ~ .gallery-filters label[for="Fencing"]
+
+
+ {
+
+
+    background-color: #073875;
+    color: white;
+    border-color: #073875;
+}
+
+
+/* GALLERY GRID */
+
+.gallery-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+
+/* GALLERY CARDS */
+
+.gallery-item {
+    background-color: white;
+
+    border: 1px solid #dddddd;
+    border-top: 4px solid green;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+
+/* CARD HOVER */
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+
+/* GALLERY IMAGES */
+
+.gallery-item a {
+    display: block;
+    overflow: hidden;
+}
+
+.gallery-item img {
+    display: block;
+
+    width: 100%;
+    height: 250px;
+
+    object-fit: contain;
+
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.06);
+}
+
+
+/* GALLERY CAPTIONS */
+
+.gallery-caption {
+    background-color: white;
+    padding: 18px;
+}
+
+.gallery-caption h3 {
+    color: #073875;
+    font-size: 19px;
+    margin: 0 0 8px;
+}
+
+.gallery-caption p {
+    color: #444444;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* CSS PHOTO FILTERING */
+
+#ponds:checked ~ .gallery-grid
+.gallery-item:not([data-category="ponds"]) {
+    display: none;
+}
+
+#hatchery:checked ~ .gallery-grid
+.gallery-item:not([data-category="hatchery"]) {
+    display: none;
+}
+
+#fish:checked ~ .gallery-grid
+.gallery-item:not([data-category="fish"]) {
+    display: none;
+}
+
+#aquariums:checked ~ .gallery-grid
+.gallery-item:not([data-category="aquariums"]) {
+    display: none;
+}
+
+#PondConstruction:checked ~ .gallery-grid
+.gallery-item:not([data-category="PondConstruction"]) {
+    display: none;
+}
+
+#Liner:checked ~ .gallery-grid
+.gallery-item:not([data-category="Liner"]) {
+    display: none;
+}
+
+
+#FishValueAddition:checked ~ .gallery-grid
+.gallery-item:not([data-category="FishValueAddition"]) {
+    display: none;
+}
+
+
+#Fencing:checked ~ .gallery-grid
+.gallery-item:not([data-category="Fencing"]) {
+    display: none;
+}
+/* GALLERY CONTACT SECTION */
+
+.gallery-contact {
+    background-color: #f4f7f9;
+
+    padding: 60px 20px;
+    margin: 0;
+
+    text-align: center;
+
+    border: none;
+    border-top: 2px solid green;
+    border-radius: 0;
+}
+
+.gallery-contact h2 {
+    color: #073875;
+    font-size: 28px;
+
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.gallery-contact p {
+    color: #444444;
+
+    max-width: 700px;
+    margin: 0 auto 25px;
+
+    line-height: 1.8;
+}
+
+
+/* CONTACT BUTTON */
+
+.gallery-contact-btn {
+    display: inline-block;
+
+    background-color: #073875;
+    color: white;
+
+    padding: 14px 30px;
+
+    text-decoration: none;
+    border-radius: 5px;
+
+    font-weight: bold;
+
+    transition: background-color 0.3s ease;
+}
+
+.gallery-contact-btn:hover {
+    background-color: green;
+}
+
+
+/* GALLERY FOOTER */
+
+.site-footer {
+    background-color: #073875;
+    color: white;
+
+    text-align: center;
+    padding: 15px;
+
+    margin: 0;
+}
+
+.site-footer p {
+    color: white;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-hero {
+        min-height: 280px;
+    }
+
+    .gallery-hero h1 {
+        font-size: 30px;
+    }
+
+    .gallery-hero p {
+        font-size: 15px;
+    }
+
+    .gallery-intro h2 {
+        font-size: 24px;
+    }
+
+    .gallery-filters {
+        gap: 8px;
+    }
+
+    .gallery-filters label {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .gallery-item img {
+        height: 230px;
+    }
+
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+   ========================================= */
+
+@media screen and (max-width: 1000px) {
+
+    /* Display three cards per row */
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+
+/* =========================================
+   SMALL TABLET RESPONSIVENESS
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .products-hero {
+        min-height: 300px;
+
+        padding: 50px 6%;
+    }
+
+    .products-hero h1 {
+        font-size: 36px;
+    }
+
+    .products-introduction,
+    .products-catalogue {
+        padding: 55px 6%;
+    }
+
+    /* Display two cards per row */
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 20px;
+    }
+
+    .product-category-heading h3 {
+        font-size: 21px;
+    }
+
+    .products-enquiry {
+        padding: 55px 6%;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .products-hero {
+        min-height: 260px;
+
+        padding: 40px 20px;
+    }
+
+    .products-hero h1 {
+        font-size: 30px;
+    }
+
+    .products-hero p {
+        font-size: 15px;
+    }
+
+    .products-introduction,
+    .products-catalogue {
+        padding: 45px 20px;
+    }
+
+    .products-introduction h2,
+    .products-heading h2 {
+        font-size: 25px;
+    }
+
+    /* Display one card per row on small phones */
+    .product-grid {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    .product-card img {
+        height: 230px;
+    }
+
+    .product-category-heading h3 {
+        font-size: 19px;
+    }
+
+    .products-enquiry {
+        padding: 45px 20px;
+    }
+
+    .products-enquiry h2 {
+        font-size: 25px;
+    }
+
+    .products-breadcrumb {
+        font-size: 12px;
+    }
+
+}
+
+/* ==================================================
+   FISMART LIMITED
+   COMPLETE WEBSITE RESPONSIVENESS
+   Desktop, Tablet and Mobile
+================================================== */
+
+/* GENERAL RESPONSIVENESS */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+iframe {
+    max-width: 100%;
+}
+
+
+/* ==================================================
+   TABLET RESPONSIVENESS
+   Screens up to 768px
+================================================== */
+
+@media screen and (max-width: 768px) {
+
+    /* GENERAL SECTIONS */
+
+    section {
+        max-width: 100%;
+    }
+
+    /* HEADER */
+
+    .main-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 15px;
+        gap: 15px;
+    }
+
+    .header-container {
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .header-container img {
+        width: 85px;
+        flex-shrink: 0;
+    }
+
+    .company-info {
+        min-width: 0;
+    }
+
+    .company-info h1 {
+        font-size: 30px;
+        text-align: left;
+        line-height: 1.2;
+    }
+
+    .company-info p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* TOP CONTACT BAR */
+
+    .top-bar {
+        padding: 9px 12px;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 11px;
+    }
+
+    .top-bar span {
+        font-size: 11px;
+    }
+
+    /* NAVIGATION */
+
+    nav {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        margin: 5px 0;
+        padding: 10px;
+    }
+
+    nav a {
+        font-size: 16px;
+    }
+
+    /* HOMEPAGE HERO */
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 70vh;
+        padding: 45px 25px;
+        gap: 20px;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+        line-height: 1.3;
+        text-align: center;
+    }
+
+    .hero p {
+        font-size: 16px;
+        line-height: 1.7;
+        text-align: center;
+    }
+
+    .hero-buttons {
+        flex-direction: column !important;
+        align-items: center;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+        max-width: 240px;
+        text-align: center;
+    }
+
+    /* HOMEPAGE ABOUT */
+
+    .about-section {
+        padding: 55px 25px;
+    }
+
+    .about-heading .section-label {
+        font-size: 16px;
+    }
+
+    .about-heading h2 {
+        font-size: 27px;
+    }
+
+    .about-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    /* HOMEPAGE SERVICES */
+
+    .services-section {
+        padding: 55px 25px;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .service-card {
+        padding: 20px;
+    }
+
+    /* CONTACT SECTION */
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 0;
+    }
+
+    .contact-info {
+        padding: 10px;
+    }
+
+    .contact-form {
+        width: 100%;
+        padding: 25px;
+    }
+
+    .contact-info iframe {
+        width: 100%;
+        height: 300px;
+    }
+
+    /* FOOTER */
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+
+    /* ABOUT PAGE */
+
+    .company-overview {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 55px 6%;
+    }
+
+    .overview-image img {
+        height: 350px;
+    }
+
+    .purpose-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .team-content {
+        grid-template-columns: 1fr;
+    }
+
+    .team-image img {
+        height: 350px;
+    }
+
+    .about-page-hero h1 {
+        font-size: 36px;
+    }
+
+
+    /* SERVICES PAGE */
+
+    .services-details {
+        padding: 50px 4%;
+    }
+
+    .service-detail-card,
+    .service-detail-card:nth-of-type(even) {
+        grid-template-columns: 40% 60%;
+    }
+
+    .service-detail-content {
+        padding: 25px;
+    }
+
+    .service-detail-content h3 {
+        font-size: 22px;
+    }
+
+    .services-page-hero h1 {
+        font-size: 35px;
+    }
+
+
+    /* PRODUCTS PAGE */
+
+    .products-hero {
+        min-height: 300px;
+        padding: 50px 6%;
+    }
+
+    .products-hero h1 {
+        font-size: 36px;
+    }
+
+    .products-introduction,
+    .products-catalogue {
+        padding: 55px 6%;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .products-enquiry {
+        padding: 55px 6%;
+    }
+
+}
+
+
+/* ==================================================
+   MOBILE RESPONSIVENESS
+   Screens up to 480px
+================================================== */
+
+@media screen and (max-width: 480px) {
+
+    /* GENERAL */
+
+    body {
+        font-size: 14px;
+    }
+
+    h2 {
+        font-size: 24px;
+        line-height: 1.35;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    /* HEADER */
+
+    header {
+        width: 100%;
+    }
+
+    .main-header {
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .header-container {
+        gap: 10px;
+    }
+
+    .header-container img {
+        width: 75px;
+    }
+
+    .company-info h1 {
+        font-size: 25px;
+        line-height: 1.2;
+    }
+
+    .company-info p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    /* TOP CONTACT BAR */
+
+    .top-bar {
+        justify-content: space-between;
+        padding: 8px 10px;
+        gap: 5px;
+    }
+
+    .top-bar span {
+        font-size: 10px;
+    }
+
+    /* NAVIGATION */
+
+    nav {
+        gap: 10px;
+        padding: 8px 5px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    nav a::after {
+        bottom: -4px;
+        height: 2px;
+    }
+
+    /* HOMEPAGE HERO */
+
+    .hero {
+        min-height: 75vh;
+        padding: 40px 18px;
+        gap: 20px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+        line-height: 1.3;
+        margin-bottom: 15px;
+    }
+
+    .hero p {
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 10px;
+    }
+
+    .hero-buttons {
+        flex-direction: column !important;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .hero-buttons a {
+        max-width: 230px;
+        width: 100%;
+        padding: 13px 15px;
+        font-size: 14px;
+    }
+
+    /* HOMEPAGE ABOUT */
+
+    .about-section {
+        padding: 45px 18px;
+    }
+
+    .about-heading .section-label {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .about-heading h2 {
+        font-size: 23px;
+    }
+
+    .about-heading p {
+        font-size: 14px;
+    }
+
+    .about-cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .about-card {
+        padding: 20px;
+    }
+
+    .about-more,
+    .services-more {
+        text-align: center;
+    }
+
+    .about-btn,
+    .services-btn {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    /* HOMEPAGE SERVICES */
+
+    .services-section {
+        padding: 45px 18px;
+    }
+
+    .service-heading h2 {
+        font-size: 24px;
+    }
+
+    .service-heading p {
+        font-size: 14px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .service-card {
+        padding: 20px;
+    }
+
+    .service-card h3 {
+        font-size: 18px;
+    }
+
+    /* CONTACT SECTION */
+
+    .contact-section {
+        padding: 40px 15px;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .contact-info {
+        padding: 5px;
+    }
+
+    .contact-info h2 {
+        font-size: 24px;
+    }
+
+    .contact-info p {
+        font-size: 14px;
+    }
+
+    .contact-form {
+        padding: 20px 15px;
+    }
+
+    .contact-form h2 {
+        font-size: 22px;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+        font-size: 14px;
+    }
+
+    .contact-form button {
+        width: 100%;
+    }
+
+    .contact-info iframe {
+        width: 100%;
+        height: 250px;
+    }
+
+    .social-links a {
+        margin-right: 10px;
+        font-size: 13px;
+    }
+
+    /* FOOTER */
+
+    .main-footer {
+        padding: 30px 20px 0;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .footer-column h3 {
+        font-size: 17px;
+    }
+
+    .footer-column p,
+    .footer-column a {
+        font-size: 13px;
+    }
+
+    .footer-bottom {
+        margin-top: 25px;
+    }
+
+    .footer-bottom p {
+        font-size: 12px;
+    }
+
+
+    /* ABOUT PAGE */
+
+    .about-page-hero {
+        min-height: 270px;
+        padding: 40px 18px;
+    }
+
+    .about-page-hero h1 {
+        font-size: 28px;
+    }
+
+    .about-page-hero-content > p:not(.about-small-title) {
+        font-size: 14px;
+    }
+
+    .company-overview {
+        grid-template-columns: 1fr;
+        padding: 40px 18px;
+        gap: 20px;
+    }
+
+    .overview-image img {
+        height: 240px;
+    }
+
+    .overview-content h2 {
+        font-size: 24px;
+    }
+
+    .overview-content p {
+        font-size: 14px;
+    }
+
+    .about-purpose,
+    .professional-team,
+    .staff-qualifications,
+    .industry-experience,
+    .team-strength {
+        padding: 40px 18px;
+    }
+
+    .about-section-heading h2 {
+        font-size: 24px;
+    }
+
+    .about-section-heading p {
+        font-size: 14px;
+    }
+
+    .purpose-cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .purpose-card {
+        padding: 22px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .value-item {
+        padding: 22px;
+    }
+
+    .team-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .team-image img {
+        height: 240px;
+    }
+
+    .team-description h3 {
+        font-size: 21px;
+    }
+
+    .team-description p {
+        font-size: 14px;
+    }
+
+    .staff-table-container {
+        overflow-x: auto;
+    }
+
+    .staff-table {
+        min-width: 450px;
+    }
+
+    .staff-table th,
+    .staff-table td {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .about-contact-cta {
+        padding: 40px 18px;
+    }
+
+    .about-contact-cta h2 {
+        font-size: 24px;
+    }
+
+
+    /* SERVICES PAGE */
+
+    .services-page-hero {
+        min-height: 260px;
+        padding: 40px 18px;
+    }
+
+    .services-page-hero h1 {
+        font-size: 28px;
+    }
+
+    .services-page-hero p {
+        font-size: 14px;
+    }
+
+    .services-introduction {
+        padding: 40px 18px;
+    }
+
+    .services-intro-content h2 {
+        font-size: 24px;
+    }
+
+    .services-intro-content p {
+        font-size: 14px;
+    }
+
+    .services-details {
+        padding: 40px 15px;
+    }
+
+    .services-section-heading h2 {
+        font-size: 24px;
+    }
+
+    .service-detail-card,
+    .service-detail-card:nth-of-type(even) {
+        grid-template-columns: 1fr;
+        margin-bottom: 22px;
+    }
+
+    .service-detail-card:nth-of-type(even)
+    .service-detail-image {
+        order: 0;
+    }
+
+    .service-detail-image {
+        min-height: 210px;
+    }
+
+    .service-detail-image img {
+        height: 210px;
+        min-height: 210px;
+    }
+
+    .service-detail-content {
+        padding: 22px 18px;
+    }
+
+    .service-detail-content h3 {
+        font-size: 20px;
+    }
+
+    .service-detail-content p,
+    .service-detail-content li {
+        font-size: 14px;
+    }
+
+    .services-closing {
+        padding: 45px 18px;
+    }
+
+    .services-closing h2 {
+        font-size: 24px;
+    }
+
+    .services-closing p {
+        font-size: 14px;
+    }
+
+
+    /* PRODUCTS PAGE */
+
+    .products-hero {
+        min-height: 250px;
+        padding: 40px 18px;
+    }
+
+    .products-hero h1 {
+        font-size: 28px;
+    }
+
+    .products-hero p {
+        font-size: 14px;
+    }
+
+    .products-introduction,
+    .products-catalogue {
+        padding: 40px 18px;
+    }
+
+    .products-introduction h2,
+    .products-heading h2 {
+        font-size: 24px;
+    }
+
+    .products-introduction p,
+    .products-heading p {
+        font-size: 14px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .product-card img {
+        height: 220px;
+    }
+
+    .product-card-content {
+        padding: 18px;
+    }
+
+    .product-card-content h4 {
+        font-size: 17px;
+    }
+
+    .products-enquiry {
+        padding: 45px 18px;
+    }
+
+    .products-enquiry h2 {
+        font-size: 24px;
+    }
+
+    .products-enquiry p {
+        font-size: 14px;
+    }
+
+    .products-breadcrumb {
+        font-size: 12px;
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* ==================================================
+   PREVENT UNWANTED OVERFLOW ON ALL SCREEN SIZES
+================================================== */
+
+.hero,
+.about-page,
+.services-page,
+.products-page,
+.contact-section,
+.main-footer {
+    max-width: 100%;
+}
+
+.service-card,
+.about-card,
+.product-card,
+.purpose-card,
+.value-item {
+    min-width: 0;
+}
+
+
